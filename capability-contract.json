@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "extensionId": "st-universal-media-background",
+  "minimum": {
+    "sillytavern": "1.18.0",
+    "tavern-helper": null,
+    "provider": null
+  },
+  "requirements": [
+    {
+      "id": "st-context",
+      "owner": "sillytavern",
+      "symbol": "SillyTavern.getContext",
+      "required": true
+    },
+    {
+      "id": "st-localforage",
+      "owner": "sillytavern",
+      "symbol": "SillyTavern.libs.localforage",
+      "required": true
+    },
+    {
+      "id": "st-slash-parser",
+      "owner": "sillytavern",
+      "symbol": "SlashCommandParser.addCommandObject",
+      "required": false,
+      "fallback": "Skip slash command registration while keeping full settings UI and background rendering active."
+    }
+  ]
+}

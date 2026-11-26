@@ -1,0 +1,103 @@
+<div class="st-umb-extension-drawer">
+  <div class="inline-drawer">
+    <div class="inline-drawer-toggle inline-drawer-header">
+      <b>全格式媒体背景 (Universal Media Background)</b>
+      <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+    </div>
+    <div class="inline-drawer-content st-umb-settings-wrap">
+      <div class="st-umb-card">
+        <div class="st-umb-row">
+          <label class="checkbox_label" for="st_umb_enabled">
+            <input id="st_umb_enabled" type="checkbox" />
+            <span>启用全格式媒体背景（免转码直放视频 / GIF / 全后缀图片）</span>
+          </label>
+          <div style="display:flex;gap:6px;">
+            <button id="st_umb_sync_agy" class="menu_button st-umb-mini-btn" type="button" title="读取反重力插件推送的同步背景">
+              <i class="fa-solid fa-rotate"></i> 从反重力同步
+            </button>
+            <button id="st_umb_clear_active" class="menu_button st-umb-mini-btn" type="button" title="暂停并恢复酒馆原背景">
+              <i class="fa-solid fa-eraser"></i> 清除当前
+            </button>
+          </div>
+        </div>
+
+        <div id="st_umb_dropzone" class="st-umb-dropzone">
+          <div><i class="fa-solid fa-cloud-arrow-up"></i> 点击选择或拖拽本地媒体文件到此处</div>
+          <small style="opacity:0.78;">支持 PNG / JPG / JFIF / WebP / AVIF / GIF / APNG / BMP / ICO / SVG / TIFF 及 MP4 / WebM / MOV / MKV / OGV / AVI 等任意后缀</small>
+          <input id="st_umb_file_input" type="file" multiple hidden accept="image/*,video/*,.gif,.apng,.webp,.avif,.bmp,.ico,.svg,.tif,.tiff,.jxl,.heic,.mp4,.m4v,.webm,.mov,.mkv,.ogv,.ogg,.avi,.3gp,.ts" />
+        </div>
+
+        <div class="st-umb-row">
+          <label class="checkbox_label" for="st_umb_upload_server" title="开启后小于45MB的文件同时写入酒馆 user/files 目录，便于手机/局域网其他设备共享">
+            <input id="st_umb_upload_server" type="checkbox" />
+            <span>小文件同步存至酒馆服务端（多端共享）</span>
+          </label>
+          <label class="checkbox_label" for="st_umb_auto_agy_sync">
+            <input id="st_umb_auto_agy_sync" type="checkbox" />
+            <span>窗口激活时自动接收反重力背景推送</span>
+          </label>
+        </div>
+
+        <div class="st-umb-row">
+          <input id="st_umb_url_input" class="text_pole" style="flex:1 1 180px;" type="text" placeholder="输入图片 / GIF / 视频直链 URL 或 /user/files/... 路径" />
+          <select id="st_umb_kind_select" class="text_pole" style="width:auto;">
+            <option value="auto">自动识别</option>
+            <option value="image">图片 / GIF</option>
+            <option value="video">动态视频</option>
+          </select>
+          <button id="st_umb_add_url_btn" class="menu_button" style="width:auto;" type="button">添加并应用</button>
+        </div>
+      </div>
+
+      <div class="st-umb-card">
+        <div class="st-umb-row">
+          <strong>作用域绑定</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="st_umb_bind_char" class="menu_button st-umb-mini-btn" type="button">绑定当前角色</button>
+            <button id="st_umb_unbind_char" class="menu_button st-umb-mini-btn" type="button">解除角色绑定</button>
+            <button id="st_umb_bind_chat" class="menu_button st-umb-mini-btn" type="button">绑定当前聊天</button>
+            <button id="st_umb_unbind_chat" class="menu_button st-umb-mini-btn" type="button">解除聊天绑定</button>
+          </div>
+        </div>
+        <div id="st_umb_scope_info" style="font-size:0.8rem;opacity:0.82;">当前生效层级：全局默认背景</div>
+      </div>
+
+      <div class="st-umb-card">
+        <div class="st-umb-row">
+          <strong>画面与播放调节</strong>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="st_umb_fit_select" class="text_pole" style="width:auto;">
+              <option value="cover">铺满裁切 (Cover)</option>
+              <option value="contain">完整居中 (Contain)</option>
+              <option value="fill">拉伸铺满 (Fill)</option>
+              <option value="none">原始尺寸 (None)</option>
+            </select>
+            <label class="checkbox_label" for="st_umb_muted">
+              <input id="st_umb_muted" type="checkbox" />
+              <span>视频静音</span>
+            </label>
+            <label class="checkbox_label" for="st_umb_pause_blur">
+              <input id="st_umb_pause_blur" type="checkbox" />
+              <span>切出暂停</span>
+            </label>
+            <label class="checkbox_label" for="st_umb_chat_glass">
+              <input id="st_umb_chat_glass" type="checkbox" />
+              <span>聊天框半透明联动</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="st_umb_sliders_grid" class="st-umb-grid"></div>
+      </div>
+
+      <div class="st-umb-card">
+        <div class="st-umb-row">
+          <strong>媒体背景库</strong>
+          <button id="st_umb_reset_visuals" class="menu_button st-umb-mini-btn" type="button">重置画面参数</button>
+        </div>
+        <div id="st_umb_gallery" class="st-umb-gallery"></div>
+        <div id="st_umb_status" class="st-umb-status">就绪。</div>
+      </div>
+    </div>
+  </div>
+</div>
