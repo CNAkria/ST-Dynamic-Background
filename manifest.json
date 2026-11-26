@@ -1,5 +1,5 @@
 {
-  "display_name": "Universal Media Background",
+  "display_name": "ST动态背景",
   "loading_order": 50,
   "js": "index.js",
   "css": "style.css",
